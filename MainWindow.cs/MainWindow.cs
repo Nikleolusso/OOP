@@ -10,11 +10,15 @@ using System.Windows.Forms;
 
 namespace MainWindow.cs
 {
-    public partial class Form1 : Form
+    public partial class MainWindow : Form
     {
-        public Form1()
+        private Maze maze;
+        private Player player;
+        public MainWindow()
         {
             InitializeComponent();
+            this.maze = new Maze();
+            this.player = new Player(maze.getStartRoom());
         }
 
         private void button1_Click(object sender, EventArgs e)
