@@ -19,6 +19,7 @@ namespace MainWindow.cs
             InitializeComponent();
             this.maze = new Maze();
             this.player = new Player(maze.getStartRoom());
+            this.updateRoom();
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -34,6 +35,36 @@ namespace MainWindow.cs
         private void Ebutton_Click(object sender, EventArgs e)
         {
             //hello >0
+        }
+
+        private void RoomName_Click(object sender, EventArgs e)
+        {
+
+        }
+        private void updateRoom()
+        {
+            this.RoomName.Text = this.player.getCurrentRoom().getName();
+        }
+        private void movePlayer(char direction)
+        {
+            if(this.player.move(direction))
+            {
+                this.updateRoom();
+                if(this.player.getCurrentRoom() == this.maze.getWinningRoom())
+                {
+                    MessageBox.Show("Congratulations! You won!");
+                    Close();
+                }
+                else if(this.player.getCurrentRoom() == this.maze.getLosingRoom())
+                {
+                    MessageBox.Show("Sorry, you lost!");
+                    Close();
+                }
+            else
+                {
+                    MessageBox.Show("Sorry, you can't move in that direction!");
+                }
+            }
         }
     }
 }
