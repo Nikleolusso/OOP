@@ -21,7 +21,7 @@ namespace MainWindow.cs
             Room tortureChamber = new Room("Torture Chamber");
 
             kitchen.setConnectedRooms(null, livingRoom, bathroom, null); // N, E, S, W
-            livingRoom.setConnectedRooms(null, exit, null, kitchen); // N, E, S, W
+            livingRoom.setConnectedRooms(null, exit, bedroom, kitchen); // N, E, S, W
             exit.setConnectedRooms(null, null, null, livingRoom); // N, E, S, W
             bathroom.setConnectedRooms(kitchen, bedroom, null, null); // N, E, S, W
             bedroom.setConnectedRooms(livingRoom, null, tortureChamber, bathroom); // N, E, S, W
