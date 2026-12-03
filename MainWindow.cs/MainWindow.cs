@@ -62,7 +62,7 @@ namespace MainWindow.cs
                 }
             else
                 {
-                    MessageBox.Show("Sorry, you can't move in that direction!");
+                    MessageBox.Show("Sorry, you can't move in that direction!"); // Display an error message if the player can't move in that direction
                 }
             }
         }
