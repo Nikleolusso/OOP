@@ -22,22 +22,41 @@ namespace MainWindow.cs
             this.updateRoom();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void Nbutton_Click(object sender, EventArgs e)
         {
-
+            this.movePlayer('N');
         }
 
-        private void label2_Click(object sender, EventArgs e)
+        private void InfoText_Click(object sender, EventArgs e)
         {
 
-        }
+       }
 
         private void Ebutton_Click(object sender, EventArgs e)
         {
-            //hello >0
+            this.movePlayer('E');
         }
 
         private void RoomName_Click(object sender, EventArgs e)
+        {
+
+        }
+        private void Sbutton_Click(object sender, EventArgs e)
+        {
+            this.movePlayer('S');
+        }
+
+        private void Wbutton_Click(object sender, EventArgs e)
+        {
+            this.movePlayer('W');
+        }
+
+        private void Title_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void WhichRoom_Click(object sender, EventArgs e)
         {
 
         }
@@ -47,24 +66,26 @@ namespace MainWindow.cs
         }
         private void movePlayer(char direction)
         {
-            if(this.player.move(direction))
+            if (this.player.move(direction))
             {
                 this.updateRoom();
-                if(this.player.getCurrentRoom() == this.maze.getWinningRoom())
+                if (this.player.getCurrentRoom() == this.maze.getWinningRoom())
                 {
                     MessageBox.Show("Congratulations! You won!");
                     Close();
                 }
-                else if(this.player.getCurrentRoom() == this.maze.getLosingRoom())
+                else if (this.player.getCurrentRoom() == this.maze.getLosingRoom())
                 {
                     MessageBox.Show("Sorry, you lost!");
                     Close();
                 }
+            }
             else
-                {
-                    MessageBox.Show("Sorry, you can't move in that direction!"); // Display an error message 
-                }
+            {
+                MessageBox.Show("Sorry, you can't move in that direction!"); // Display an error message 
             }
         }
+
+
     }
 }
