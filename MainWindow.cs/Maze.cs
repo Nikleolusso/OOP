@@ -20,6 +20,13 @@ namespace MainWindow.cs
             Room bedroom = new Room("Bedroom");
             Room tortureChamber = new Room("Torture Chamber");
 
+            Item Broom = new Item("Broom", true);
+            bathroom.addItem(Broom);
+            Item Dishcloth = new Item("Dishcloth", true);
+            player.addItem(Dishcloth);
+            Item Table = new Item("Table", false);
+            kitchen.addItem(Table);
+
             kitchen.setConnectedRooms(null, livingRoom, bathroom, null); // N, E, S, W
             livingRoom.setConnectedRooms(null, exit, bedroom, kitchen); // N, E, S, W
             exit.setConnectedRooms(null, null, null, livingRoom); // N, E, S, W
