@@ -37,13 +37,20 @@
             this.Navi = new System.Windows.Forms.Label();
             this.WhichRoom = new System.Windows.Forms.Label();
             this.RoomName = new System.Windows.Forms.Label();
+            this.haveText = new System.Windows.Forms.Label();
+            this.containsText = new System.Windows.Forms.Label();
+            this.listBox1 = new System.Windows.Forms.ListBox();
+            this.listBox2 = new System.Windows.Forms.ListBox();
+            this.dropButton = new System.Windows.Forms.Button();
+            this.pickupButton = new System.Windows.Forms.Button();
+            this.useButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // Nbutton
             // 
-            this.Nbutton.Location = new System.Drawing.Point(309, 131);
+            this.Nbutton.Location = new System.Drawing.Point(463, 151);
             this.Nbutton.Name = "Nbutton";
-            this.Nbutton.Size = new System.Drawing.Size(95, 35);
+            this.Nbutton.Size = new System.Drawing.Size(65, 63);
             this.Nbutton.TabIndex = 0;
             this.Nbutton.Text = "N";
             this.Nbutton.UseVisualStyleBackColor = true;
@@ -51,9 +58,9 @@
             // 
             // Sbutton
             // 
-            this.Sbutton.Location = new System.Drawing.Point(309, 204);
+            this.Sbutton.Location = new System.Drawing.Point(463, 273);
             this.Sbutton.Name = "Sbutton";
-            this.Sbutton.Size = new System.Drawing.Size(95, 35);
+            this.Sbutton.Size = new System.Drawing.Size(65, 63);
             this.Sbutton.TabIndex = 1;
             this.Sbutton.Text = "S";
             this.Sbutton.UseVisualStyleBackColor = true;
@@ -61,9 +68,9 @@
             // 
             // Wbutton
             // 
-            this.Wbutton.Location = new System.Drawing.Point(208, 163);
+            this.Wbutton.Location = new System.Drawing.Point(400, 212);
             this.Wbutton.Name = "Wbutton";
-            this.Wbutton.Size = new System.Drawing.Size(95, 35);
+            this.Wbutton.Size = new System.Drawing.Size(65, 63);
             this.Wbutton.TabIndex = 2;
             this.Wbutton.Text = "W";
             this.Wbutton.UseVisualStyleBackColor = true;
@@ -71,9 +78,9 @@
             // 
             // Ebutton
             // 
-            this.Ebutton.Location = new System.Drawing.Point(410, 163);
+            this.Ebutton.Location = new System.Drawing.Point(526, 212);
             this.Ebutton.Name = "Ebutton";
-            this.Ebutton.Size = new System.Drawing.Size(95, 35);
+            this.Ebutton.Size = new System.Drawing.Size(65, 63);
             this.Ebutton.TabIndex = 3;
             this.Ebutton.Text = "E";
             this.Ebutton.UseVisualStyleBackColor = true;
@@ -83,7 +90,7 @@
             // 
             this.Title.AutoSize = true;
             this.Title.Font = new System.Drawing.Font("Papyrus", 20F);
-            this.Title.Location = new System.Drawing.Point(-2, -1);
+            this.Title.Location = new System.Drawing.Point(12, 9);
             this.Title.Name = "Title";
             this.Title.Size = new System.Drawing.Size(184, 42);
             this.Title.TabIndex = 4;
@@ -93,10 +100,10 @@
             // Mission
             // 
             this.Mission.AutoSize = true;
-            this.Mission.Font = new System.Drawing.Font("Papyrus", 10F);
-            this.Mission.Location = new System.Drawing.Point(12, 41);
+            this.Mission.Font = new System.Drawing.Font("Papyrus", 13F);
+            this.Mission.Location = new System.Drawing.Point(12, 50);
             this.Mission.Name = "Mission";
-            this.Mission.Size = new System.Drawing.Size(400, 44);
+            this.Mission.Size = new System.Drawing.Size(501, 56);
             this.Mission.TabIndex = 5;
             this.Mission.Text = "Navigate through the rooms of the old mansion and find the exit. \r\nAvoid the tort" +
     "ure chamber, becaue you would die instantly!";
@@ -105,16 +112,17 @@
             // Navi
             // 
             this.Navi.AutoSize = true;
-            this.Navi.Location = new System.Drawing.Point(328, 106);
+            this.Navi.Location = new System.Drawing.Point(466, 127);
             this.Navi.Name = "Navi";
             this.Navi.Size = new System.Drawing.Size(58, 13);
             this.Navi.TabIndex = 6;
             this.Navi.Text = "Navigation";
+            this.Navi.Click += new System.EventHandler(this.Navi_Click);
             // 
             // WhichRoom
             // 
             this.WhichRoom.AutoSize = true;
-            this.WhichRoom.Location = new System.Drawing.Point(23, 106);
+            this.WhichRoom.Location = new System.Drawing.Point(23, 111);
             this.WhichRoom.Name = "WhichRoom";
             this.WhichRoom.Size = new System.Drawing.Size(94, 13);
             this.WhichRoom.TabIndex = 7;
@@ -126,18 +134,86 @@
             this.RoomName.AutoSize = true;
             this.RoomName.Font = new System.Drawing.Font("Matura MT Script Capitals", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.RoomName.ForeColor = System.Drawing.Color.Red;
-            this.RoomName.Location = new System.Drawing.Point(21, 131);
+            this.RoomName.Location = new System.Drawing.Point(21, 136);
             this.RoomName.Name = "RoomName";
             this.RoomName.Size = new System.Drawing.Size(172, 26);
             this.RoomName.TabIndex = 8;
             this.RoomName.Text = "Room in question.";
             this.RoomName.Click += new System.EventHandler(this.RoomName_Click);
             // 
+            // haveText
+            // 
+            this.haveText.AutoSize = true;
+            this.haveText.Location = new System.Drawing.Point(26, 180);
+            this.haveText.Name = "haveText";
+            this.haveText.Size = new System.Drawing.Size(59, 13);
+            this.haveText.TabIndex = 9;
+            this.haveText.Text = "You have: ";
+            // 
+            // containsText
+            // 
+            this.containsText.AutoSize = true;
+            this.containsText.Location = new System.Drawing.Point(256, 180);
+            this.containsText.Name = "containsText";
+            this.containsText.Size = new System.Drawing.Size(107, 13);
+            this.containsText.TabIndex = 10;
+            this.containsText.Text = "The Room Contains: ";
+            // 
+            // listBox1
+            // 
+            this.listBox1.FormattingEnabled = true;
+            this.listBox1.Location = new System.Drawing.Point(26, 196);
+            this.listBox1.Name = "listBox1";
+            this.listBox1.Size = new System.Drawing.Size(120, 95);
+            this.listBox1.TabIndex = 11;
+            // 
+            // listBox2
+            // 
+            this.listBox2.FormattingEnabled = true;
+            this.listBox2.Location = new System.Drawing.Point(259, 196);
+            this.listBox2.Name = "listBox2";
+            this.listBox2.Size = new System.Drawing.Size(120, 95);
+            this.listBox2.TabIndex = 12;
+            // 
+            // dropButton
+            // 
+            this.dropButton.Location = new System.Drawing.Point(167, 196);
+            this.dropButton.Name = "dropButton";
+            this.dropButton.Size = new System.Drawing.Size(75, 23);
+            this.dropButton.TabIndex = 13;
+            this.dropButton.Text = "Drop >";
+            this.dropButton.UseVisualStyleBackColor = true;
+            // 
+            // pickupButton
+            // 
+            this.pickupButton.Location = new System.Drawing.Point(167, 225);
+            this.pickupButton.Name = "pickupButton";
+            this.pickupButton.Size = new System.Drawing.Size(75, 23);
+            this.pickupButton.TabIndex = 14;
+            this.pickupButton.Text = "< Pick Up";
+            this.pickupButton.UseVisualStyleBackColor = true;
+            // 
+            // useButton
+            // 
+            this.useButton.Location = new System.Drawing.Point(26, 298);
+            this.useButton.Name = "useButton";
+            this.useButton.Size = new System.Drawing.Size(75, 23);
+            this.useButton.TabIndex = 15;
+            this.useButton.Text = "Use";
+            this.useButton.UseVisualStyleBackColor = true;
+            // 
             // MainWindow
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(524, 251);
+            this.ClientSize = new System.Drawing.Size(602, 347);
+            this.Controls.Add(this.useButton);
+            this.Controls.Add(this.pickupButton);
+            this.Controls.Add(this.dropButton);
+            this.Controls.Add(this.listBox2);
+            this.Controls.Add(this.listBox1);
+            this.Controls.Add(this.containsText);
+            this.Controls.Add(this.haveText);
             this.Controls.Add(this.RoomName);
             this.Controls.Add(this.WhichRoom);
             this.Controls.Add(this.Navi);
@@ -166,6 +242,13 @@
         private System.Windows.Forms.Label Navi;
         private System.Windows.Forms.Label WhichRoom;
         private System.Windows.Forms.Label RoomName;
+        private System.Windows.Forms.Label haveText;
+        private System.Windows.Forms.Label containsText;
+        private System.Windows.Forms.ListBox listBox1;
+        private System.Windows.Forms.ListBox listBox2;
+        private System.Windows.Forms.Button dropButton;
+        private System.Windows.Forms.Button pickupButton;
+        private System.Windows.Forms.Button useButton;
     }
 }
 
