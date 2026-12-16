@@ -17,6 +17,26 @@ namespace MainWindow.cs
         private Room south;
         private Room west;
 
+        private List<Item> content = new List<Item>();
+
+        public List<Item> getContent()
+        {
+            return this.content;
+        }
+
+        public void addItem(Item item)
+        {
+            if (item != null)
+            {
+                this.content.Add(item);
+            }
+        }
+
+        public void removeItem(Item item)
+        {
+            this.content.Remove(item);
+        }
+
         public void monster(bool monsterTriggered)
         {
             if (monsterTriggered == false)

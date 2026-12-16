@@ -8,6 +8,25 @@ namespace MainWindow.cs
     public class Player
     {
         private Room currentRoom;
+        private List<Item> bag = new List<Item>();
+
+        public List<Item> getBag()
+        {
+            return this.bag;
+        }
+
+        public void addItem(Item item)
+        {
+            if (item != null)
+            {
+                this.bag.Add(item);
+            }
+        }
+
+        public void removeItem(Item item)
+        {
+            this.bag.Remove(item);
+        }
 
         public Player(Room currentRoom)
         {
