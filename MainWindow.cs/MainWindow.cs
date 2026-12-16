@@ -86,6 +86,9 @@ namespace MainWindow.cs
             }
         }
 
+        private void Navi_Click(object sender, EventArgs e)
+        {
 
+        }
     }
 }
