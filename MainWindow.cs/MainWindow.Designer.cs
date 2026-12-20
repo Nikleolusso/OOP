@@ -185,6 +185,7 @@
             this.dropButton.TabIndex = 13;
             this.dropButton.Text = "Drop >";
             this.dropButton.UseVisualStyleBackColor = true;
+            this.dropButton.Click += new System.EventHandler(this.dropButton_Click);
             // 
             // pickupButton
             // 
@@ -194,6 +195,7 @@
             this.pickupButton.TabIndex = 14;
             this.pickupButton.Text = "< Pick Up";
             this.pickupButton.UseVisualStyleBackColor = true;
+            this.pickupButton.Click += new System.EventHandler(this.pickupButton_Click);
             // 
             // useButton
             // 
@@ -225,7 +227,7 @@
             this.Controls.Add(this.Wbutton);
             this.Controls.Add(this.Sbutton);
             this.Controls.Add(this.Nbutton);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "MainWindow";
             this.Text = "Form1";
             this.ResumeLayout(false);
