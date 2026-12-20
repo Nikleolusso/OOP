@@ -39,8 +39,8 @@
             this.RoomName = new System.Windows.Forms.Label();
             this.haveText = new System.Windows.Forms.Label();
             this.containsText = new System.Windows.Forms.Label();
-            this.listBox1 = new System.Windows.Forms.ListBox();
-            this.listBox2 = new System.Windows.Forms.ListBox();
+            this.listBoxBag = new System.Windows.Forms.ListBox();
+            this.listBoxContent = new System.Windows.Forms.ListBox();
             this.dropButton = new System.Windows.Forms.Button();
             this.pickupButton = new System.Windows.Forms.Button();
             this.useButton = new System.Windows.Forms.Button();
@@ -159,21 +159,23 @@
             this.containsText.TabIndex = 10;
             this.containsText.Text = "The Room Contains: ";
             // 
-            // listBox1
+            // listBoxBag
             // 
-            this.listBox1.FormattingEnabled = true;
-            this.listBox1.Location = new System.Drawing.Point(26, 196);
-            this.listBox1.Name = "listBox1";
-            this.listBox1.Size = new System.Drawing.Size(120, 95);
-            this.listBox1.TabIndex = 11;
+            this.listBoxBag.FormattingEnabled = true;
+            this.listBoxBag.Location = new System.Drawing.Point(26, 196);
+            this.listBoxBag.Name = "listBoxBag";
+            this.listBoxBag.Size = new System.Drawing.Size(120, 95);
+            this.listBoxBag.TabIndex = 11;
+            this.listBoxBag.SelectedIndexChanged += new System.EventHandler(this.listBox1_SelectedIndexChanged);
             // 
-            // listBox2
+            // listBoxContent
             // 
-            this.listBox2.FormattingEnabled = true;
-            this.listBox2.Location = new System.Drawing.Point(259, 196);
-            this.listBox2.Name = "listBox2";
-            this.listBox2.Size = new System.Drawing.Size(120, 95);
-            this.listBox2.TabIndex = 12;
+            this.listBoxContent.FormattingEnabled = true;
+            this.listBoxContent.Location = new System.Drawing.Point(259, 196);
+            this.listBoxContent.Name = "listBoxContent";
+            this.listBoxContent.Size = new System.Drawing.Size(120, 95);
+            this.listBoxContent.TabIndex = 12;
+            this.listBoxContent.SelectedIndexChanged += new System.EventHandler(this.listBox2_SelectedIndexChanged);
             // 
             // dropButton
             // 
@@ -210,8 +212,8 @@
             this.Controls.Add(this.useButton);
             this.Controls.Add(this.pickupButton);
             this.Controls.Add(this.dropButton);
-            this.Controls.Add(this.listBox2);
-            this.Controls.Add(this.listBox1);
+            this.Controls.Add(this.listBoxContent);
+            this.Controls.Add(this.listBoxBag);
             this.Controls.Add(this.containsText);
             this.Controls.Add(this.haveText);
             this.Controls.Add(this.RoomName);
@@ -223,7 +225,7 @@
             this.Controls.Add(this.Wbutton);
             this.Controls.Add(this.Sbutton);
             this.Controls.Add(this.Nbutton);
-            this.Margin = new System.Windows.Forms.Padding(2);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "MainWindow";
             this.Text = "Form1";
             this.ResumeLayout(false);
@@ -244,8 +246,8 @@
         private System.Windows.Forms.Label RoomName;
         private System.Windows.Forms.Label haveText;
         private System.Windows.Forms.Label containsText;
-        private System.Windows.Forms.ListBox listBox1;
-        private System.Windows.Forms.ListBox listBox2;
+        private System.Windows.Forms.ListBox listBoxBag;
+        private System.Windows.Forms.ListBox listBoxContent;
         private System.Windows.Forms.Button dropButton;
         private System.Windows.Forms.Button pickupButton;
         private System.Windows.Forms.Button useButton;

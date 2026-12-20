@@ -18,7 +18,7 @@ namespace MainWindow.cs
         {
             InitializeComponent();
             this.maze = new Maze();
-            this.player = new Player(maze.getStartRoom());
+            this.player = this.maze.getPlayer();
             this.updateRoom();
         }
 
@@ -63,6 +63,19 @@ namespace MainWindow.cs
         private void updateRoom()
         {
             this.RoomName.Text = this.player.getCurrentRoom().getName();
+
+            this.listBoxBag.Items.Clear();
+            foreach (Item it in this.player.getBag())
+            {
+                this.listBoxBag.Items.Add(it);
+            }
+
+            this.listBoxContent.Items.Clear();
+            foreach (Item it in this.player.getCurrentRoom().getContent())
+            {
+                this.listBoxContent.Items.Add(it);
+            }
+
         }
         private void movePlayer(char direction)
         {
@@ -87,6 +100,16 @@ namespace MainWindow.cs
         }
 
         private void Navi_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void listBox2_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
