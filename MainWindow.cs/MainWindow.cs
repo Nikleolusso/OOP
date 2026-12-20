@@ -113,5 +113,48 @@ namespace MainWindow.cs
         {
 
         }
+
+        private void dropButton_Click(object sender, EventArgs e)
+        {
+            Item it = (Item)this.listBoxBag.SelectedItem;
+            if (it != null)
+            {  
+                this.listBoxContent.Items.Add(it);
+                this.listBoxBag.Items.Remove(it);
+                this.player.removeItem(it);
+                this.player.getCurrentRoom().addItem(it);
+
+                updateRoom();
+            }
+            else
+            {
+                MessageBox.Show("Please select an item to drop.");
+            }
+            
+        }
+
+        private void pickupButton_Click(object sender, EventArgs e)
+        {
+            Item it = (Item)this.listBoxContent.SelectedItem;
+            if (it != null && it.isPickable() == true)
+            {
+                this.player.addItem(it);
+                this.listBoxBag.Items.Add(it);
+
+                this.listBoxContent.Items.Remove(it);
+                this.player.getCurrentRoom().removeItem(it);
+
+                updateRoom();
+
+            }
+            else if (it != null && it.isPickable() == false)
+            {
+                MessageBox.Show("That item cannot be picked up.");
+            }
+            else
+            {
+                MessageBox.Show("Please select an item to pick up.");
+            }
+        }
     }
 }
